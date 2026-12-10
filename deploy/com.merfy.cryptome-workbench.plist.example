@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.merfy.cryptome-workbench</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/path/to/CryptoMe/.venv/bin/uvicorn</string>
+    <string>apps.api.main:app</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>8000</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/path/to/CryptoMe</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>COINGECKO_API_KEY</key>
+    <string>YOUR_COINGECKO_API_KEY</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/path/to/CryptoMe/logs/workbench.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/CryptoMe/logs/workbench.error.log</string>
+</dict>
+</plist>

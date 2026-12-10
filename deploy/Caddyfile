@@ -1,0 +1,21 @@
+# Replace :80 with your domain name (e.g. quant.yourdomain.com) for automatic HTTPS
+:80 {
+	encode gzip zstd
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	@sse path /api/stream/*
+	handle @sse {
+		reverse_proxy cryptome-app:8000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy cryptome-app:8000
+	}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "CryptoMe Quant",
+  "short_name": "CryptoMe",
+  "description": "Crypto → Me · 加密货币市场方向仪、动量扫描、资金费率套利与个人模拟盘工作台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

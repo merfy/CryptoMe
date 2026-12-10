@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+data/
+logs/
+*.log
+apps/web/node_modules/
+apps/web/dist/
+
+# 凭据 / 敏感信息：一律留在仓库外，任何情况下都不要提交。
+.env
+.env.*
+!.env.public.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*.json
+*credential*

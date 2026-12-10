@@ -1,0 +1,38 @@
+"""Frozen pre-registered parameters for TSMOM Ensemble."""
+
+from __future__ import annotations
+
+from crypto_core.paths import DATA_DIR
+
+HORIZONS: tuple[tuple[int, int], ...] = (
+    (8, 24),
+    (16, 48),
+    (32, 96),
+    (64, 192),
+)
+
+UNIVERSE_TOP_N = 15
+UNIVERSE_VOL_WINDOW = 30
+MIN_HISTORY_BARS = 200
+VOL_LOOKBACK_BARS = 20
+VOL_FLOOR = 0.15
+
+DEFAULT_START_DATE = "2020-01-01"
+DEFAULT_TARGET_VOL = 0.25
+MAX_WEIGHT_PER_ASSET = 0.20
+GROSS_CAP = 1.0
+REBALANCE_BUFFER = 0.02
+
+ONE_WAY_COST_RATE = 0.0015  # 0.10% fee + 0.05% slippage
+
+VALIDATION_FOLDS = 5
+PERMUTATION_TRIALS = 200
+VALIDATION_SEED = 42
+
+GATE_MIN_SHARPE = 0.80
+GATE_MIN_POSITIVE_FOLDS = 4
+GATE_MAX_DRAWDOWN_PCT = 35.0
+GATE_MAX_P_VALUE = 0.05
+
+TSMOM_DATA_DIR = DATA_DIR / "tsmom"
+VALIDATION_REPORT_PATH = TSMOM_DATA_DIR / "validation.json"

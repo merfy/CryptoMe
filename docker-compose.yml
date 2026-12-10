@@ -1,0 +1,37 @@
+services:
+  cryptome-app:
+    build: .
+    container_name: cryptome-app
+    restart: unless-stopped
+    env_file:
+      - .env.public
+    environment:
+      - CRYPTOME_PUBLIC_MODE=true
+      - CRYPTOME_ENABLE_SCHEDULER=true
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: cryptome-caddy
+    restart: unless-stopped
+    depends_on:
+      cryptome-app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

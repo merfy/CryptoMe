@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.merfy.cryptome-qq</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/path/to/CryptoMe/.venv/bin/python</string>
+    <string>/path/to/CryptoMe/scripts/qq_brief.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/path/to/CryptoMe</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>COINGECKO_API_KEY</key>
+    <string>YOUR_COINGECKO_API_KEY</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/path/to/CryptoMe/logs/qq_brief.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/CryptoMe/logs/qq_brief.error.log</string>
+</dict>
+</plist>
